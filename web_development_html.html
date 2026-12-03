@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Basic</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; line-height: 1.65; color: #172033; background: #f4f7fb; }
+    header { background:linear-gradient(110deg,#172554 0%,#1d4ed8 100%); color:white; padding:30px max(5.4%,calc((100% - 1430px)/2)); }
+    header p { color:#dbeafe; max-width:800px; margin:12px 0 0; }
+    .wrap { max-width:1430px; margin:28px auto; padding:0 22px; display:grid; grid-template-columns:310px minmax(0,1fr); gap:26px; align-items:start; }
+    nav, main { background:white; border:1px solid #e2e8f0; border-radius:18px; box-shadow:0 2px 8px rgba(15,23,42,.035); }
+    nav { padding:22px; height:max-content; position:sticky; top:20px; }
+    .progress-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:1rem; font-weight:700; }
+    .progress-track { height:11px; background:#e2e8f0; border-radius:20px; overflow:hidden; margin:14px 0 10px; }
+    #progressBar { height:100%; width:11.11%; background:#16a34a; transition:width .25s ease; }
+    #stepCounter { color:#64748b; font-size:.98rem; margin:0 0 22px; }
+    .lesson-list { display:flex; flex-direction:column; gap:7px; }
+    .lesson-link { display:flex; align-items:flex-start; gap:7px; padding:13px 12px; border-radius:12px; color:#334155; text-decoration:none; font-size:1rem; line-height:1.55; }
+    .lesson-link:hover { background:#f8fafc; }
+    .lesson-link.active { background:#eff6ff; color:#1d4ed8; font-weight:700; }
+    .lesson-link.completed .lesson-status { font-weight:700; }
+    .lesson-status { display:inline-block; flex:0 0 22px; text-align:center; }
+    main { padding:clamp(26px,3vw,40px); min-width:0; min-height:600px; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+    h2 { margin-top: 0; color: #172554; }
+    h3 { margin-top: 25px; color: #1e40af; }
+    section { display:none; padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid #e2e8f0; } section.active { display:block; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 17px; border-radius: 10px; overflow-x: auto; font-size: .9rem; line-height: 1.55; }
+    code { font-family: Consolas, monospace; }
+    .inline { background: #eef2ff; padding: 2px 5px; border-radius: 4px; }
+    .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 13px 16px; border-radius: 7px; margin: 16px 0; }
+    .goal { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 13px 16px; border-radius: 7px; margin: 16px 0; }
+    .task { background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 10px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px; text-align: left; vertical-align: top; }
+    th { background: #eff6ff; }
+    .completion-panel { margin-top:28px; padding-top:22px; border-top:1px solid #e2e8f0; }
+    .completion-panel h3 { color:#172033; margin:0 0 8px; }
+    .completion-panel .completion-intro { color:#64748b; margin:0 0 18px; }
+    .completion-item { display:flex; align-items:flex-start; gap:12px; padding:13px 6px; border-bottom:1px solid #eef2f7; cursor:pointer; }
+    .completion-item input { width:20px; height:20px; margin-top:4px; accent-color:#16a34a; flex:0 0 auto; }
+    .completion-callout { background:#eff6ff; border-left:5px solid #2563eb; border-radius:10px; padding:15px 18px; margin:20px 0; }
+    .complete-lesson { padding:12px 20px; border:1px solid #cbd5e1; border-radius:10px; background:white; color:#334155; font:inherit; font-weight:700; cursor:pointer; }
+    .complete-lesson:disabled { opacity:.45; cursor:not-allowed; }
+    #nextStep:disabled { opacity:1; cursor:not-allowed; background:#cbd5e1 !important; color:#fff !important; }
+    #previousStep:disabled { opacity:.55; cursor:not-allowed; background:#f8fafc !important; color:#64748b !important; }
+    .complete-lesson.done { background:#f0fdf4; border-color:#16a34a; color:#166534; }
+    .lesson-link.locked { opacity:.48; cursor:not-allowed; }
+    .lesson-link.locked:hover { background:transparent; }
+    footer { text-align: center; color: #64748b; padding: 20px; }
+    @media(max-width: 850px) {
+      .wrap { grid-template-columns:1fr; margin:18px auto; gap:18px; }
+      nav { position:static; }
+      .lesson-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      main { min-height:0; }
+      #stepControls { grid-column:1 !important; }
+    }
+    @media(max-width: 560px) {
+      body { line-height:1.55; }
+      header { padding:25px 20px; }
+      .wrap { padding:0 12px; }
+      nav { padding:18px 14px; }
+      .lesson-list { grid-template-columns:1fr; }
+      .lesson-link { padding:12px 10px; }
+      main { padding:20px 16px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>HTML Basics: Learning the Fundamentals</h1>
+  <p>A step-by-step beginner course introducing HTML elements, tags, attributes, page structure, headings, paragraphs, lists, links, images, buttons, and forms to help students build their first webpage.</p>
+</header>
+
+<div class="wrap">
+  <nav aria-label="Learning progress">
+      <div class="progress-heading">
+        <span>Your learning progress</span>
+        <span id="progressPercent">11%</span>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p id="stepCounter">1 of 9 lessons completed</p>
+      <div class="lesson-list" id="lessonList" aria-label="Lessons"></div>
+    </nav>
+
+  <main>
+    <section id="start">
+      <h2>1. What is HTML?</h2>
+      <p><strong>HTML</strong> stands for <strong>HyperText Markup Language</strong>. It is used to create the structure and content of a webpage. HTML tells the browser what each part of a webpage is, such as a heading, paragraph, image, button or form.</p>
+      <div class="goal"><strong>Purpose of this learning unit</strong><br>Learn the fundamental HTML elements and how they work. By the end, you will create the HTML structure and a homework-entry form for the My Study Planner project. You will add the design with CSS and the interactive features with JavaScript in later learning units.</div>
+      <h3>HTML is made of elements</h3>
+      <p>An HTML element usually has an opening tag, content and a closing tag.</p>
+      <pre><code>&lt;p&gt;I am learning HTML.&lt;/p&gt;</code></pre>
+      <ul>
+        <li><code class="inline">&lt;p&gt;</code> is the opening tag.</li>
+        <li><code class="inline">I am learning HTML.</code> is the content.</li>
+        <li><code class="inline">&lt;/p&gt;</code> is the closing tag.</li>
+      </ul>
+      <div class="note"><strong>Remember:</strong> Tags are written inside angle brackets. Most elements need both an opening and a closing tag. Some elements, such as <code class="inline">&lt;meta&gt;</code> and <code class="inline">&lt;input&gt;</code>, are void elements and do not have closing tags.</div>
+    </section>
+
+    <section id="structure">
+      <h2>2. The basic structure of an HTML document</h2>
+      <p>Every normal HTML webpage begins with a document structure. The browser uses this structure to understand the page.</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My Study Planner&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;My Study Planner&lt;/h1&gt;
+    &lt;p&gt;Organise your homework and deadlines.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <h3>Explanation of every line</h3>
+      <table>
+        <tr><th>Tag / code</th><th>Purpose</th></tr>
+        <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Tells the browser that the document uses modern HTML5. It is a declaration, not a normal HTML element.</td></tr>
+        <tr><td><code>&lt;html lang="en"&gt;</code></td><td>The root element. It contains the entire webpage. The <code>lang</code> attribute identifies English as the page language.</td></tr>
+        <tr><td><code>&lt;head&gt;</code></td><td>Contains information about the webpage. Most of this information is not displayed as page content.</td></tr>
+        <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Sets the character encoding so letters, punctuation and symbols display correctly. It does not need a closing tag.</td></tr>
+        <tr><td><code>&lt;meta name="viewport"...&gt;</code></td><td>Helps the page use the correct width on phones, tablets and computers.</td></tr>
+        <tr><td><code>&lt;title&gt;</code></td><td>Sets the text displayed in the browser tab. It is not the main heading inside the webpage.</td></tr>
+        <tr><td><code>&lt;body&gt;</code></td><td>Contains the content visitors see on the webpage, such as headings, paragraphs, lists, forms and buttons.</td></tr>
+        <tr><td><code>&lt;h1&gt;</code></td><td>Creates the main heading of the page.</td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>Creates a paragraph of text.</td></tr>
+      </table>
+      <div class="task"><strong>Try it yourself</strong><ol>
+        <li>Open Visual Studio Code.</li>
+        <li>Create a folder named <code>my-study-planner</code>.</li>
+        <li>Create a file named <code>index.html</code>.</li>
+        <li>Type the basic HTML structure shown above.</li>
+        <li>Save the file and open it in a web browser.</li>
+        <li>Change the title and the main heading. Save and refresh the browser.</li>
+      </ol></div>
+    </section>
+
+    <section id="text">
+      <h2>3. Headings, paragraphs and lists</h2>
+      <p>Webpages use headings to organise information. HTML provides six heading levels, from <code class="inline">&lt;h1&gt;</code> (most important) to <code class="inline">&lt;h6&gt;</code> (least important).</p>
+      <pre><code>&lt;h1&gt;My Study Planner&lt;/h1&gt;
+&lt;h2&gt;Add New Homework&lt;/h2&gt;
+&lt;h3&gt;Homework Details&lt;/h3&gt;
+
+&lt;p&gt;Use this website to organise your schoolwork.&lt;/p&gt;
+
+&lt;ul&gt;
+    &lt;li&gt;Mathematics homework&lt;/li&gt;
+    &lt;li&gt;Computer Science research&lt;/li&gt;
+    &lt;li&gt;English essay&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+    &lt;li&gt;Enter the homework title.&lt;/li&gt;
+    &lt;li&gt;Choose the subject.&lt;/li&gt;
+    &lt;li&gt;Select the due date.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+      <table>
+        <tr><th>Element</th><th>Function</th></tr>
+        <tr><td><code>&lt;h1&gt; – &lt;h6&gt;</code></td><td>Creates headings at different levels. Use headings in a logical order.</td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>Creates a paragraph.</td></tr>
+        <tr><td><code>&lt;ul&gt;</code></td><td>Creates an unordered list, usually shown with bullet points.</td></tr>
+        <tr><td><code>&lt;ol&gt;</code></td><td>Creates an ordered list, usually shown with numbers.</td></tr>
+        <tr><td><code>&lt;li&gt;</code></td><td>Creates one list item inside a list.</td></tr>
+      </table>
+      <div class="task"><strong>Practice</strong><p>Add a heading called “My Subjects” and create a bulleted list of at least four school subjects. Then add a numbered list showing the steps a student follows to submit homework.</p></div>
+    </section>
+
+    <section id="layout">
+      <h2>4. Organising a webpage: main and div</h2>
+      <p>A webpage can contain many sections. HTML provides elements that help group and organise content.</p>
+      <h3>The &lt;main&gt; element</h3>
+      <p><code class="inline">&lt;main&gt;</code> identifies the main, unique content of the webpage. A page should normally have one main element. It helps browsers, screen readers and developers understand where the primary content is.</p>
+      <h3>The &lt;div&gt; element</h3>
+      <p><code class="inline">&lt;div&gt;</code> is a general-purpose container. It groups other elements together when there is no more meaningful semantic element to use. A div has no special meaning by itself, but it is useful for organising content and can later be targeted by CSS or JavaScript.</p>
+      <h3>Example: organising the Study Planner page</h3>
+      <pre><code>&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;My Study Planner&lt;/h1&gt;
+        &lt;p&gt;Organise your homework and deadlines.&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;div&gt;
+            &lt;h2&gt;Add New Homework&lt;/h2&gt;
+            &lt;p&gt;Enter the details of your homework below.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;h2&gt;My Homework List&lt;/h2&gt;
+            &lt;p&gt;Your homework tasks will appear here.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+      <table>
+        <tr><th>Element</th><th>Function</th></tr>
+        <tr><td><code>&lt;header&gt;</code></td><td>Represents introductory content for a page or section, often including a heading.</td></tr>
+        <tr><td><code>&lt;main&gt;</code></td><td>Contains the main content of the page.</td></tr>
+        <tr><td><code>&lt;section&gt;</code></td><td>Groups related content into a thematic section, usually with a heading.</td></tr>
+        <tr><td><code>&lt;div&gt;</code></td><td>Groups content without adding a specific semantic meaning.</td></tr>
+        <tr><td><code>&lt;footer&gt;</code></td><td>Represents footer information for a page or section.</td></tr>
+      </table>
+      <div class="note"><strong>Important difference:</strong> Use <code class="inline">&lt;main&gt;</code> for the main content area. Use <code class="inline">&lt;div&gt;</code> as a general container when you simply need to group elements. Use semantic elements such as <code class="inline">&lt;header&gt;</code> and <code class="inline">&lt;section&gt;</code> when their meaning fits.</div>
+      <div class="task"><strong>Practice</strong><p>Organise your current webpage using one header and one main element. Inside main, create two div containers: one for “Add New Homework” and one for “My Homework List”.</p></div>
+    </section>
+
+    <section id="buttons">
+      <h2>5. Buttons</h2>
+      <p>The <code class="inline">&lt;button&gt;</code> element creates a clickable button. A button can be used to submit a form or perform an action. HTML creates the button, but JavaScript is normally needed to make a custom action happen.</p>
+      <pre><code>&lt;button type="button"&gt;Click Me&lt;/button&gt;
+
+&lt;button type="submit"&gt;Add Homework&lt;/button&gt;
+
+&lt;button type="reset"&gt;Clear Form&lt;/button&gt;</code></pre>
+      <table>
+        <tr><th>Button type</th><th>Function</th></tr>
+        <tr><td><code>type="button"</code></td><td>A normal button. It does not submit a form automatically.</td></tr>
+        <tr><td><code>type="submit"</code></td><td>Submits the form that the button belongs to.</td></tr>
+        <tr><td><code>type="reset"</code></td><td>Resets the form fields to their initial values.</td></tr>
+      </table>
+      <div class="note"><strong>For this HTML lesson:</strong> You only need to create the button and understand its type. The Add Homework button will not yet add a task to the list. You will learn to add that behaviour later when you study JavaScript.</div>
+      <div class="task"><strong>Practice</strong><p>Add a normal button labelled “View Homework” and a submit button labelled “Add Homework” to your practice page. Observe how they appear in the browser.</p></div>
+    </section>
+
+    <section id="forms">
+      <h2>6. HTML forms and input elements</h2>
+      <p>A form collects information from a user. The Study Planner needs a form to collect a homework title, subject and due date.</p>
+      <h3>The form element</h3>
+      <p><code class="inline">&lt;form&gt;</code> groups the input controls that a user completes and submits.</p>
+      <h3>Labels and inputs</h3>
+      <p><code class="inline">&lt;label&gt;</code> describes an input. The label's <code class="inline">for</code> value should match the input's <code class="inline">id</code>. This helps users understand each field and improves accessibility.</p>
+      <p><code class="inline">&lt;input&gt;</code> creates an input control. Its <code class="inline">type</code> attribute determines what kind of information it accepts.</p>
+      <pre><code>&lt;form&gt;
+    &lt;label for="homeworkTitle"&gt;Homework Title:&lt;/label&gt;
+    &lt;input type="text" id="homeworkTitle"&gt;
+
+    &lt;label for="dueDate"&gt;Due Date:&lt;/label&gt;
+    &lt;input type="date" id="dueDate"&gt;
+&lt;/form&gt;</code></pre>
+      <h3>Common input types</h3>
+      <table>
+        <tr><th>HTML code</th><th>Purpose</th></tr>
+        <tr><td><code>type="text"</code></td><td>Accepts a short line of text, such as a homework title.</td></tr>
+        <tr><td><code>type="date"</code></td><td>Allows the user to select a date.</td></tr>
+        <tr><td><code>type="email"</code></td><td>Accepts an email address and provides basic browser validation.</td></tr>
+        <tr><td><code>type="password"</code></td><td>Displays entered characters as concealed characters.</td></tr>
+        <tr><td><code>type="number"</code></td><td>Accepts a numeric value.</td></tr>
+        <tr><td><code>type="checkbox"</code></td><td>Allows a user to select or clear an option.</td></tr>
+        <tr><td><code>type="radio"</code></td><td>Allows one choice from a group of related options.</td></tr>
+      </table>
+      <h3>The select and option elements</h3>
+      <p>Use <code class="inline">&lt;select&gt;</code> to create a dropdown list. Each <code class="inline">&lt;option&gt;</code> creates one choice.</p>
+      <pre><code>&lt;label for="subject"&gt;Subject:&lt;/label&gt;
+&lt;select id="subject"&gt;
+    &lt;option value=""&gt;Choose a subject&lt;/option&gt;
+    &lt;option value="cs"&gt;Computer Science&lt;/option&gt;
+    &lt;option value="maths"&gt;Mathematics&lt;/option&gt;
+    &lt;option value="english"&gt;English&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+      <h3>Useful form attributes</h3>
+      <table>
+        <tr><th>Attribute</th><th>Function</th></tr>
+        <tr><td><code>id</code></td><td>Gives an element a unique identifier within the page.</td></tr>
+        <tr><td><code>name</code></td><td>Provides the field name used when form data is submitted.</td></tr>
+        <tr><td><code>placeholder</code></td><td>Shows a short hint inside an empty input.</td></tr>
+        <tr><td><code>required</code></td><td>Requires the user to complete the field before a normal form submission.</td></tr>
+        <tr><td><code>value</code></td><td>Specifies an input's value or an option's submitted value.</td></tr>
+      </table>
+      <div class="task"><strong>Practice</strong><p>Create a form with a name field, a subject dropdown and a date field. Add labels for every input. Use required on fields that must be completed.</p></div>
+    </section>
+
+    <section id="attributes">
+      <h2>7. Understanding HTML attributes</h2>
+      <p>Attributes provide extra information about an element. They are written inside the opening tag, usually as a name and value.</p>
+      <pre><code>&lt;input type="text" id="studentName" placeholder="Enter your name" required&gt;</code></pre>
+      <ul>
+        <li><code class="inline">type="text"</code> sets the input type.</li>
+        <li><code class="inline">id="studentName"</code> gives the input a unique identifier.</li>
+        <li><code class="inline">placeholder="Enter your name"</code> displays a hint.</li>
+        <li><code class="inline">required</code> makes the field compulsory when submitting the form.</li>
+      </ul>
+      <p>Some attributes, such as <code class="inline">required</code>, are Boolean attributes. Their presence means true; they do not need a value.</p>
+      <div class="task"><strong>Practice</strong><p>Look at the form examples in Lesson 6. Identify the tags and attributes. Explain the purpose of the type, id, for, placeholder and required attributes.</p></div>
+    </section>
+
+    <section id="practice">
+      <h2>8. Guided practice – Build the Study Planner HTML structure</h2>
+      <p>Now combine the HTML elements you have learned. Do not add CSS or JavaScript. Concentrate on correct HTML structure and meaningful labels.</p>
+      <div class="goal"><strong>Your target</strong><br>Create a page with a heading, a short description, an “Add New Homework” section, a homework form and a “My Homework List” section.</div>
+      <h3>Step-by-step instructions</h3>
+      <ol>
+        <li>Open your <code class="inline">index.html</code> file.</li>
+        <li>Create the basic HTML document structure.</li>
+        <li>Inside body, add a header with the title “My Study Planner” and a short description.</li>
+        <li>Add one main element for the main page content.</li>
+        <li>Inside main, create a section or div for “Add New Homework”.</li>
+        <li>Inside that section, create a form with a homework title input, subject dropdown and due-date input.</li>
+        <li>Add an “Add Homework” submit button.</li>
+        <li>Create another section or div called “My Homework List”. Add a paragraph explaining that homework tasks will appear there later.</li>
+        <li>Save the file and open it in a browser. Check that all headings, labels, fields and buttons appear.</li>
+      </ol>
+      <h3>Suggested form structure</h3>
+      <p>Use this as a guide for the form. Type it yourself and make sure you understand what each tag does.</p>
+      <pre><code>&lt;form&gt;
+    &lt;label for="homeworkTitle"&gt;Homework Title:&lt;/label&gt;
+    &lt;input
+        type="text"
+        id="homeworkTitle"
+        name="homeworkTitle"
+        placeholder="Enter homework title"
+        required
+    &gt;
+
+    &lt;label for="subject"&gt;Subject:&lt;/label&gt;
+    &lt;select id="subject" name="subject" required&gt;
+        &lt;option value=""&gt;Choose a subject&lt;/option&gt;
+        &lt;option value="computer-science"&gt;Computer Science&lt;/option&gt;
+        &lt;option value="mathematics"&gt;Mathematics&lt;/option&gt;
+        &lt;option value="english"&gt;English&lt;/option&gt;
+        &lt;option value="other"&gt;Other&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;label for="dueDate"&gt;Due Date:&lt;/label&gt;
+    &lt;input
+        type="date"
+        id="dueDate"
+        name="dueDate"
+        required
+    &gt;
+
+    &lt;button type="submit"&gt;Add Homework&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <div class="note"><strong>Expected result:</strong> Your webpage will look simple and unstyled. That is correct. At this stage you are practising HTML only. CSS will be used in the next unit to improve its appearance, and JavaScript will later make the form interactive.</div>
+    </section>
+
+    <section id="final">
+      <h2>9. Final HTML assignment – Create the Study Planner page</h2>
+      <p><strong>Scenario:</strong> A student wants a simple webpage to organise homework from different subjects and remember submission dates. Create the HTML structure for a website called “My Study Planner”.</p>
+      <h3>Requirements</h3>
+      <ol>
+        <li>Create a valid HTML5 document with the correct basic structure.</li>
+        <li>Add a page title in the browser tab.</li>
+        <li>Add a main heading and a short introductory paragraph.</li>
+        <li>Organise the main content using appropriate semantic elements such as main, header and section.</li>
+        <li>Create an “Add New Homework” form.</li>
+        <li>Include a homework title text input.</li>
+        <li>Include a subject dropdown with at least four options.</li>
+        <li>Include a due-date input.</li>
+        <li>Use labels correctly connected to their input fields.</li>
+        <li>Make the required fields compulsory.</li>
+        <li>Add an “Add Homework” submit button.</li>
+        <li>Create a “My Homework List” section with a short placeholder message.</li>
+      </ol>
+      <h3>Success criteria</h3>
+      <ul>
+        <li>The page opens in a web browser without a broken document structure.</li>
+        <li>All headings and paragraphs are meaningful and in a logical order.</li>
+        <li>The form contains the required fields and dropdown options.</li>
+        <li>Every form control has a descriptive label.</li>
+        <li>The student can explain the purpose of the HTML tags used.</li>
+        <li>No CSS or JavaScript is required for this assignment.</li>
+      </ul>
+      <div class="goal"><strong>What happens next?</strong><br>Keep this same HTML project. In the next learning unit, you will study CSS and use it to style the Study Planner. After that, you will learn JavaScript and use it to make the form add, display, complete, filter and delete homework tasks. You will not need to rebuild the project from the beginning.</div>
+      <h3>Student reflection</h3>
+      <ol>
+        <li>What is the purpose of HTML?</li>
+        <li>What is the difference between the head and body elements?</li>
+        <li>What is the difference between main and div?</li>
+        <li>What is the purpose of a form?</li>
+        <li>Why should a label be connected to an input?</li>
+        <li>Why does the Add Homework button not yet add a task to the list?</li>
+      </ol>
+      <h3>Final output – HTML-only Study Planner</h3>
+      <p>You have now reached the end of the HTML unit. First complete your own HTML page. When you are ready, unlock the reference output below and compare its structure with your work.</p>
+      <div class="note"><strong>Remember:</strong> This preview uses HTML only. It is intentionally plain. CSS will be added in the next unit, and JavaScript will be added after that.</div>
+      <button id="unlockFinalOutput" type="button" style="padding:11px 18px;border:0;border-radius:8px;background:#15803d;color:white;font:inherit;font-weight:bold;cursor:pointer">Unlock final HTML output</button>
+      <div id="finalOutputArea" style="display:none;margin-top:18px">
+        <h3>Finished HTML webpage</h3>
+        <iframe id="htmlFinalPreview" title="Final HTML-only My Study Planner output" style="width:100%;height:650px;border:1px solid #cbd5e1;border-radius:10px;background:white"></iframe>
+        <h3>Reference HTML code</h3>
+        <p class="muted">Compare the tags, structure, labels and form controls with your own index.html file.</p>
+        <pre><code id="finalHtmlCode"></code></pre>
+      </div>
+    </section>
+  </main>
+  <div id="stepControls" style="grid-column:2; width:100%; margin:0 0 24px; padding:0; display:flex; justify-content:space-between; gap:12px; clear:both;">
+    <button id="previousStep" type="button" disabled style="padding:11px 18px;border:1px solid #cbd5e1;border-radius:8px;background:white;font:inherit;cursor:pointer">← Previous</button>
+    <button id="nextStep" type="button" style="padding:11px 18px;border:0;border-radius:8px;background:#2563eb;color:white;font:inherit;font-weight:bold;cursor:pointer">Next step →</button>
+  </div>
+</div>
+<!-- Footer removed as requested -->
+
+<script>
+  const learningSections = Array.from(document.querySelectorAll("main > section"));
+  const stepNames = [
+    "Start here · Meet your project",
+    "Lesson 1 · Your first HTML page",
+    "Lesson 2 · Headings, paragraphs and lists",
+    "Lesson 3 · Organising a webpage",
+    "Lesson 4 · Buttons",
+    "Lesson 5 · HTML forms and inputs",
+    "Lesson 6 · Understanding HTML attributes",
+    "Lesson 7 · Guided practice",
+    "Lesson 8 · Final HTML assignment"
+  ];
+  const progressKey = "htmlBasicCompleted_v2";
+  const checksKey = "htmlBasicChecklist_v2";
+  let completed = JSON.parse(localStorage.getItem(progressKey) || "[]");
+  let checklistState = JSON.parse(localStorage.getItem(checksKey) || "{}");
+  let current = 0;
+
+  const prompts = [
+    "I can explain the main ideas in this lesson.",
+    "I completed the practice task or activity.",
+    "I can do the skill without copying the example."
+  ];
+
+  learningSections.forEach((section, lessonIndex) => {
+    const panel = document.createElement("div");
+    panel.className = "completion-panel";
+    panel.innerHTML = `
+      <h3>Lesson completion checklist</h3>
+      <p class="completion-intro">Tick each skill when you can do it without copying the example.</p>
+      <div class="completion-items"></div>
+      <div class="completion-callout"><strong>Before moving on:</strong> Make sure you can explain what you learned. Ask your teacher for help if any step is unclear.</div>
+      <button type="button" class="complete-lesson">Mark lesson as completed</button>
+      <p class="completion-feedback" aria-live="polite"></p>
+    `;
+    prompts.forEach((prompt, itemIndex) => {
+      const label = document.createElement("label");
+      label.className = "completion-item";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.dataset.lesson = lessonIndex;
+      checkbox.dataset.item = itemIndex;
+      checkbox.checked = Boolean(checklistState[lessonIndex]?.[itemIndex]);
+      const text = document.createElement("span");
+      text.textContent = prompt;
+      label.append(checkbox, text);
+      panel.querySelector(".completion-items").appendChild(label);
+      checkbox.addEventListener("change", () => {
+        checklistState[lessonIndex] = checklistState[lessonIndex] || {};
+        checklistState[lessonIndex][itemIndex] = checkbox.checked;
+        localStorage.setItem(checksKey, JSON.stringify(checklistState));
+        refreshPanel();
+      });
+    });
+    section.appendChild(panel);
+  });
+
+  function isCompleted(i) {
+    return completed.includes(i);
+  }
+
+  function canOpen(i) {
+    return i === 0 || isCompleted(i - 1);
+  }
+
+  function renderSidebar() {
+    const list = document.getElementById("lessonList");
+    list.innerHTML = "";
+    stepNames.forEach((name, i) => {
+      const done = isCompleted(i);
+      const available = canOpen(i);
+      const link = document.createElement("a");
+      link.href = "#";
+      link.className = "lesson-link" + (done ? " completed" : "") +
+        (i === current ? " active" : "") + (!available ? " locked" : "");
+      link.title = available ? name : "Complete the previous lesson to unlock this lesson.";
+      const status = document.createElement("span");
+      status.className = "lesson-status";
+      status.textContent = done ? "✓" : (!available ? "🔒" : "");
+      const label = document.createElement("span");
+      label.textContent = name;
+      link.append(status, label);
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        if (available) showLesson(i);
+      });
+      list.appendChild(link);
+    });
+  }
+
+  function refreshPanel() {
+    const section = learningSections[current];
+    const checks = Array.from(section.querySelectorAll(".completion-item input"));
+    const button = section.querySelector(".complete-lesson");
+    const feedback = section.querySelector(".completion-feedback");
+    const done = isCompleted(current);
+    checks.forEach(c => { c.disabled = done; });
+    button.disabled = done || !checks.every(c => c.checked);
+    button.classList.toggle("done", done);
+    button.textContent = done ? "✓ Lesson completed — undo completion" : "✓ Mark lesson as completed";
+    feedback.textContent = done
+      ? "Completed! The next lesson is now unlocked."
+      : "Tick all three boxes. The completion button will activate when all are checked.";
+
+    button.onclick = () => {
+      if (done) {
+        completed = completed.filter(i => i !== current);
+        checks.forEach(c => { c.disabled = false; c.checked = false; });
+        checklistState[current] = {};
+        localStorage.setItem(checksKey, JSON.stringify(checklistState));
+      } else if (checks.every(c => c.checked)) {
+        completed.push(current);
+      }
+      localStorage.setItem(progressKey, JSON.stringify(completed));
+      renderSidebar();
+      refreshPanel();
+      updateProgressAndButtons();
+    };
+  }
+
+  function updateProgressAndButtons() {
+    const percent = Math.round((completed.length / learningSections.length) * 100);
+    document.getElementById("stepCounter").textContent =
+      `${completed.length} of ${learningSections.length} lessons completed`;
+    document.getElementById("progressPercent").textContent = `${percent}%`;
+    document.getElementById("progressBar").style.width = `${percent}%`;
+
+    const prev = document.getElementById("previousStep");
+    const next = document.getElementById("nextStep");
+    prev.disabled = current === 0;
+    next.disabled = false; // Keep the button clickable to explain what's needed / finish the course.
+    next.textContent = current === learningSections.length - 1
+      ? "Finish course ✓"
+      : (isCompleted(current) ? "Next lesson →" : "Next lesson (complete this lesson first) →");
+  }
+
+  function showLesson(i) {
+    if (i < 0 || i >= learningSections.length || !canOpen(i)) return;
+    current = i;
+    learningSections.forEach((section, index) => section.classList.toggle("active", index === current));
+    renderSidebar();
+    refreshPanel();
+    updateProgressAndButtons();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("previousStep").addEventListener("click", () => {
+    if (current > 0) showLesson(current - 1);
+  });
+
+  document.getElementById("nextStep").addEventListener("click", () => {
+    if (current === learningSections.length - 1) {
+      alert("Congratulations! You have completed the HTML Basic course.");
+    } else if (isCompleted(current)) {
+      showLesson(current + 1);
+    } else {
+      alert("Please tick all three checklist items and click “Mark lesson as completed” before continuing.");
+    }
+  });
+
+  const finalHtmlOutput = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Study Planner</title>
+</head>
+<body>
+  <header>
+    <h1>My Study Planner</h1>
+    <p>Organise your homework and deadlines.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Add New Homework</h2>
+      <p>Enter the details of your homework below.</p>
+
+      <form>
+        <div>
+          <label for="homeworkTitle">Homework Title:</label>
+          <input
+            type="text"
+            id="homeworkTitle"
+            name="homeworkTitle"
+            placeholder="Enter homework title"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="subject">Subject:</label>
+          <select id="subject" name="subject" required>
+            <option value="">Choose a subject</option>
+            <option value="computer-science">Computer Science</option>
+            <option value="mathematics">Mathematics</option>
+            <option value="english">English</option>
+            <option value="science">Science</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="dueDate">Due Date:</label>
+          <input
+            type="date"
+            id="dueDate"
+            name="dueDate"
+            required
+          >
+        </div>
+
+        <button type="submit">Add Homework</button>
+        <button type="reset">Clear Form</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>My Homework List</h2>
+      <p>Your homework tasks will appear here in a later version of the project.</p>
+      <ul>
+        <li>Mathematics - Exercise 5</li>
+        <li>Computer Science - Research</li>
+        <li>English - Essay</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>My Study Planner</p>
+  </footer>
+</body>
+</html>`;
+
+  document.getElementById("unlockFinalOutput").addEventListener("click", () => {
+    const outputArea = document.getElementById("finalOutputArea");
+    outputArea.style.display = "block";
+    document.getElementById("htmlFinalPreview").srcdoc = finalHtmlOutput;
+    document.getElementById("finalHtmlCode").textContent = finalHtmlOutput;
+    document.getElementById("unlockFinalOutput").textContent = "Final HTML output unlocked";
+    document.getElementById("unlockFinalOutput").disabled = true;
+    outputArea.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  const firstIncomplete = learningSections.findIndex((_, i) => !isCompleted(i));
+  showLesson(firstIncomplete === -1 ? learningSections.length - 1 : firstIncomplete);
+</script>
+
+</body>
+</html>
