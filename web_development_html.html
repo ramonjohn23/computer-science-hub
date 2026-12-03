@@ -7,8 +7,12 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, sans-serif; line-height: 1.65; color: #172033; background: #f4f7fb; }
-    header { background:linear-gradient(110deg,#172554 0%,#1d4ed8 100%); color:white; padding:30px max(5.4%,calc((100% - 1430px)/2)); }
-    header p { color:#dbeafe; max-width:800px; margin:12px 0 0; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:32px; background:linear-gradient(110deg,#172554 0%,#1d4ed8 100%); color:white; padding:30px max(5.4%,calc((100% - 1430px)/2)); }
+    .banner-content { flex:1; min-width:0; }
+    .banner-home-button { flex:0 0 auto; display:inline-block; padding:16px 32px; border-radius:12px; color:white; text-decoration:none; font-weight:700; font-size:1.1rem; background:#2563eb; border:1px solid rgba(255,255,255,.35); box-shadow:0 2px 5px rgba(15,23,42,.15); }
+    .banner-home-button:hover { background:#1d4ed8; }
+    @media (max-width:650px) { header { align-items:flex-start; flex-direction:column; gap:18px; } .banner-home-button { align-self:flex-end; } }\n    .home-button { display:inline-block; margin-bottom:18px; padding:9px 16px; border:1px solid rgba(255,255,255,.55); border-radius:9px; color:white; text-decoration:none; font-weight:700; background:rgba(255,255,255,.12); }\n    .home-button:hover { background:rgba(255,255,255,.22); }\n    .sidebar-home-button { display:block; margin-bottom:18px; padding:10px 14px; border-radius:10px; color:#1d4ed8; text-decoration:none; font-weight:700; background:#eff6ff; border:1px solid #dbeafe; }\n    .sidebar-home-button:hover { background:#dbeafe; }
+    header p { color:#dbeafe; max-width:800px; margin:12px 0 0; }\n    .top-home-button { position:absolute; right:max(5.4%,calc((100% - 1430px)/2)); top:50%; transform:translateY(-50%); display:inline-block; margin:0; padding:14px 28px; border:1px solid rgba(255,255,255,.35); border-radius:12px; color:white; text-decoration:none; font-weight:700; font-size:1.05rem; background:#2563eb; box-shadow:0 2px 5px rgba(15,23,42,.15); }\n    @media (max-width:600px) { .top-home-button { position:static; transform:none; margin:0 0 14px; } }\n    .top-home-button:hover { color:white; background:#1d4ed8; }
     .wrap { max-width:1430px; margin:28px auto; padding:0 22px; display:grid; grid-template-columns:310px minmax(0,1fr); gap:26px; align-items:start; }
     nav, main { background:white; border:1px solid #e2e8f0; border-radius:18px; box-shadow:0 2px 8px rgba(15,23,42,.035); }
     nav { padding:22px; height:max-content; position:sticky; top:20px; }
@@ -70,8 +74,11 @@
 </head>
 <body>
 <header>
-  <h1>HTML Basics: Learning the Fundamentals</h1>
-  <p>A step-by-step beginner course introducing HTML elements, tags, attributes, page structure, headings, paragraphs, lists, links, images, buttons, and forms to help students build their first webpage.</p>
+  <div class="banner-content">
+    <h1>HTML Basic</h1>
+    <p>Your step-by-step web development course. Start by learning HTML and build the structure of a webpage.</p>
+  </div>
+  <a class="banner-home-button" href="index.html">⌂ Home</a>
 </header>
 
 <div class="wrap">
